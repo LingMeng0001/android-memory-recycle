@@ -147,3 +147,13 @@ mem_recycle/
 ## 许可
 
 [MIT](LICENSE) © 2026 LM
+
+---
+
+## 相关项目
+
+本模块与下列项目同属 **KernelSU LKM 提权（内核漏洞提权获取的临时 Root）** 系列，均围绕红魔 / nubia 设备开发：
+
+| 项目 | 说明 |
+|---|---|
+| [device_spoof](https://github.com/LingMeng0001/device_spoof) | 机型伪装模块。通过 resetprop 在内存中改写设备属性，不写分区、重启自动还原 |
