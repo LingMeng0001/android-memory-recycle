@@ -1,5 +1,10 @@
 # Memory Recycle
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg)
+![Root](https://img.shields.io/badge/Root-KernelSU%20%7C%20Magisk-orange.svg)
+![Release](https://img.shields.io/badge/Release-v6.2-brightgreen.svg)
+
 轻量级 Android 内存回收模块，基于 **KernelSU / Magisk** 运行。
 
 对指定应用在进入后台并空闲超过设定时间后执行回收，降低后台内存占用与电量消耗。
@@ -19,7 +24,7 @@
 
 ## 安装
 
-1. 下载 Release 中的 `mem_recycle_*.zip`
+1. 下载 [Releases](../../releases) 中的 `mem_recycle_*.zip`
 2. 在 KernelSU / Magisk 管理器中**从本地安装**
 3. 重启设备
 
@@ -95,6 +100,16 @@ mem_recycle/
 
 ---
 
+## 版本说明
+
+本仓库开源的为 **基础实现版本**，仅包含后台超时回收核心逻辑。
+
+完整版本包含子进程清理、缓存清理、暂停检测、游戏模式等更多能力，请从 **[Releases](../../releases)** 下载成品模块。
+
+详细版本差异见 [CHANGELOG.md](CHANGELOG.md)。
+
+---
+
 ## 卸载
 
 在 KernelSU / Magisk 管理器中卸载模块并重启。
@@ -103,14 +118,6 @@ mem_recycle/
 
 ---
 
-## 说明
-
-本仓库开源的为基础实现版本，仅包含**后台超时回收**核心逻辑。
-
-完整版本包含子进程清理、缓存清理、暂停检测、游戏模式等更多能力，请从 **Releases** 下载成品模块。
-
----
-
 ## 许可
 
-MIT
+[MIT](LICENSE) © 2026 LM
