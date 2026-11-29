@@ -1,6 +1,6 @@
 id=mem_recycle
-name=Memory Recycle
+name=Memory Recycle (Universal)
 version=v1.0
 versionCode=10
 author=LM
-description=轻量级内存回收模块：对指定应用在后台空闲超过设定时间后执行冻结或回收，减少后台内存占用。适用于 KernelSU / Magisk 环境。
+description=围绕红魔系列开发的内存回收系统：接管系统的内存处理策略，针对某些国产恶意软件后台内存占用溢出问题。适配LKM越狱模式及知名手机品牌设备，暂不支持荣耀系列。
