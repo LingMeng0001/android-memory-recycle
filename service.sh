@@ -1,12 +1,4 @@
 #!/system/bin/sh
-# ===========================================================
-#  Memory Recycle  v1.0
-#  轻量级内存回收：应用后台超时后冻结 / 回收
-#
-#  说明：
-#    本版本只实现核心逻辑 —— 后台超时回收。
-#    不含子进程清理、缓存清理、暂停检测、游戏模式等附加能力。
-# ===========================================================
 
 MODDIR=${0%/*}
 [ "$MODDIR" = "$0" ] && MODDIR=.
@@ -21,13 +13,11 @@ log() { echo "[$(date '+%m-%d %H:%M:%S')] $*" >> "$LOG"; }
 
 mkdir -p "$ST" 2>/dev/null
 
-# ---------- 读取配置 ----------
 [ -f "$MODDIR/config.conf" ] && . "$MODDIR/config.conf"
 LIST=${LIST:-"com.tencent.mm:900:1"}
 WHITE=${WHITE:-"com.android.systemui"}
 INTERVAL=${INTERVAL:-10}
 
-# ---------- 单实例保护 ----------
 MY_PID=$$
 OTHER=""
 for P in $(timeout 5 ps -A -o PID 2>/dev/null | tail -n +2); do
@@ -40,7 +30,6 @@ if [ -n "$OTHER" ]; then
   exit 0
 fi
 
-# ---------- 日志轮转 ----------
 if [ -f "$LOG" ]; then
   SZ=$(wc -c < "$LOG" 2>/dev/null)
   if [ "${SZ:-0}" -gt 262144 ] 2>/dev/null; then
@@ -50,7 +39,6 @@ fi
 
 log "v1.0 启动，回收列表: $LIST"
 
-# ---------- 工具函数 ----------
 pid_of() {
   awk -v n="$1" '$2 == n {print $1; exit}' "$PSF" 2>/dev/null
 }
@@ -71,7 +59,6 @@ is_playing() {
   return 1
 }
 
-# ---------- 主循环 ----------
 while true; do
   NOW=$(date +%s)
   timeout 5 ps -A -o PID,NAME > "$PSF" 2>/dev/null
@@ -85,38 +72,32 @@ while true; do
     TMO=${REST%%:*}
     GUARD=${REST##*:}
 
-    # 白名单跳过
     SKIP=0
     for W in $WHITE; do [ "$PKG" = "$W" ] && SKIP=1; done
     [ "$SKIP" = "1" ] && continue
 
-    # 在前台：重置计时
     if [ "$PKG" = "$FG" ]; then
       echo "$NOW" > "$ST/$PKG"
       continue
     fi
 
-    # 进程不存在：清状态
     PID=$(pid_of "$PKG")
     if [ -z "$PID" ]; then
       rm -f "$ST/$PKG"
       continue
     fi
 
-    # 播放保护
     if [ "$GUARD" = "1" ] && [ "$PLAY" = "1" ]; then
       echo "$NOW" > "$ST/$PKG"
       continue
     fi
 
-    # 首次记录
     LAST=$(cat "$ST/$PKG" 2>/dev/null)
     if [ -z "$LAST" ]; then
       echo "$NOW" > "$ST/$PKG"
       continue
     fi
 
-    # 超时回收
     DIFF=$((NOW - LAST))
     if [ "$DIFF" -ge "$TMO" ]; then
       R=$(rss_of "$PID")
