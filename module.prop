@@ -1,0 +1,6 @@
+id=mem_recycle
+name=Memory Recycle
+version=v1.0
+versionCode=10
+author=LM
+description=轻量级内存回收模块：对指定应用在后台空闲超过设定时间后执行冻结或回收，减少后台内存占用。适用于 KernelSU / Magisk 环境。
