@@ -2,14 +2,17 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg)
-![Root](https://img.shields.io/badge/Root-KernelSU%20%7C%20Magisk-orange.svg)
+![Root](https://img.shields.io/badge/Root-KernelSU%20LKM-orange.svg)
 ![Release](https://img.shields.io/badge/Release-v6.2-brightgreen.svg)
 
-围绕**红魔（RedMagic / nubia）系列**开发的内存回收模块，基于 **KernelSU / Magisk** 运行。
+围绕**红魔（RedMagic / nubia）系列**开发的内存回收模块。
 
 接管系统的内存处理策略，针对部分国产应用在后台持续占用内存、越积越多的问题，按设定规则主动回收，降低后台内存压力与待机耗电。
 
-> ⚠️ **暂不支持荣耀（HONOR）系列设备。** 详见下方[兼容性说明](#兼容性说明)。
+> **开发基准环境：KernelSU LKM 模式下的临时 Root（内核漏洞提权）。**
+>
+> ⚠️ 永久性 Root 管理器**未做测试**；⚠️ 暂不支持荣耀（HONOR）系列设备。
+> 详见[兼容性说明](#兼容性说明)。
 
 ---
 
@@ -27,7 +30,7 @@
 ## 安装
 
 1. 下载 [Releases](../../releases) 中的 `mem_recycle_*.zip`
-2. 在 KernelSU / Magisk 管理器中**从本地安装**
+2. 在 KernelSU 管理器中**从本地安装**
 3. 重启设备
 
 安装后模块会随系统启动自动运行。
@@ -41,19 +44,16 @@
 | 项目 | 说明 |
 |---|---|
 | **红魔 / nubia 系列** | 本模块的开发基准设备，优先适配 |
-| Root 方案 | KernelSU（LKM 模式）/ Magisk |
+| **Root 形态** | **KernelSU LKM 模式（内核漏洞提权获取的临时 Root）** |
 | Android 版本 | 8.0 及以上 |
 | 处理器架构 | 通用（纯 shell，无二进制依赖） |
 
-### ⚠️ 其他品牌设备
+### ⚠️ 未测试
 
-理论上只要满足「KernelSU / Magisk + Android 8.0+」即可运行，但**未做针对性适配**：
-
-- 部分厂商的系统省电策略会主动杀死后台进程，可能与模块同时生效
-- 部分厂商冻结机制（如 `cgroup.freeze` 实现差异）可能导致保护不生效
-- 后台管理白名单机制各厂不同，可能需要手动把模块加入保护
-
-**能跑，但效果不保证与红魔一致。**
+| 项目 | 说明 |
+|---|---|
+| **永久性 Root 管理器** | 包括 Magisk、KernelSU GKI 刷入内核、APatch 等**持久化 Root 方案，均未做测试**。<br>理论上模块仅依赖标准 Android Shell 命令与 `/proc` 接口，不涉及 Root 实现细节，应可运行；但**未经实机验证，效果不保证**。 |
+| 其他品牌设备 | 部分厂商的系统省电策略会主动杀死后台进程，可能与模块同时生效；部分厂商 `cgroup.freeze` 实现存在差异，可能导致冻结保护不生效。**能跑，但效果不保证与红魔一致。** |
 
 ### ❌ 暂不支持
 
@@ -132,7 +132,7 @@ mem_recycle/
 
 ## 卸载
 
-在 KernelSU / Magisk 管理器中卸载模块并重启。
+在 KernelSU 管理器中卸载模块并重启。
 
 `uninstall.sh` 会自动清理 `/data/local/tmp/` 下的运行时文件。
 
@@ -140,7 +140,7 @@ mem_recycle/
 
 ## 反馈
 
-遇到问题请使用 [Issue 模板](../../issues/new/choose) 提交，并附上设备型号、Android 版本、Root 方案与相关日志。
+遇到问题请使用 [Issue 模板](../../issues/new/choose) 提交，并附上设备型号、Android 版本、Root 形态与版本、相关日志。
 
 ---
 
