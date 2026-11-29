@@ -156,4 +156,4 @@ mem_recycle/
 
 | 项目 | 说明 |
 |---|---|
-| [device_spoof](https://github.com/LingMeng0001/device_spoof) | 机型伪装模块。通过 resetprop 在内存中改写设备属性，不写分区、重启自动还原 |
+| [device_spoof](https://github.com/LingMeng0001/android-device-spoof) | 机型伪装模块。通过 resetprop 在内存中改写设备属性，不写分区、重启自动还原 |
