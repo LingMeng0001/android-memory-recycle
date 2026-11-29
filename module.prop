@@ -3,4 +3,4 @@ name=Memory Recycle (Universal)
 version=v1.0
 versionCode=10
 author=LM
-description=围绕红魔系列开发的内存回收系统：接管系统的内存处理策略，针对某些国产恶意软件后台内存占用溢出问题。适配LKM越狱模式及知名手机品牌设备，暂不支持荣耀系列。
+description=围绕红魔（RedMagic/nubia）系列开发的内存回收模块。接管系统内存处理策略，针对性回收国产应用后台溢出内存。开发基准环境为 KernelSU LKM 模式下的临时 Root（内核漏洞提权），永久性 Root 管理器未测试，暂不支持荣耀系列。
